@@ -1,0 +1,162 @@
+{
+  "extName": {
+    "message": "AI 表单自动填充",
+    "description": "扩展名称"
+  },
+  "extDesc": {
+    "message": "AI 驱动的浏览器扩展，智能检测表单并自动填充内容",
+    "description": "扩展描述"
+  },
+  "popupTitle": {
+    "message": "AI 表单自动填充",
+    "description": "弹出窗口标题"
+  },
+  "selectFormType": {
+    "message": "选择表单类型",
+    "description": "表单类型选择标签"
+  },
+  "formTypeEmail": {
+    "message": "邮件",
+    "description": "邮件表单类型"
+  },
+  "formTypeBug": {
+    "message": "Bug 报告",
+    "description": "Bug 报告表单类型"
+  },
+  "formTypeGeneral": {
+    "message": "通用表单",
+    "description": "通用表单类型"
+  },
+  "generateContent": {
+    "message": "生成并填充",
+    "description": "生成内容按钮"
+  },
+  "uploadFile": {
+    "message": "上传文件",
+    "description": "上传文件按钮"
+  },
+  "fileUploadLabel": {
+    "message": "上传 Excel 或 Word 文件，提取数据并填充表单",
+    "description": "文件上传标签"
+  },
+  "noFormsDetected": {
+    "message": "页面未检测到表单",
+    "description": "未检测到表单消息"
+  },
+  "formsDetected": {
+    "message": "个表单已检测",
+    "description": "检测到表单消息"
+  },
+  "selectProvider": {
+    "message": "选择 AI 服务商",
+    "description": "AI 服务商选择"
+  },
+  "providerOpenAI": {
+    "message": "OpenAI",
+    "description": "OpenAI 服务商"
+  },
+  "providerClaude": {
+    "message": "Claude",
+    "description": "Claude 服务商"
+  },
+  "providerGemini": {
+    "message": "Gemini",
+    "description": "Gemini 服务商"
+  },
+  "providerDeepSeek": {
+    "message": "DeepSeek",
+    "description": "DeepSeek 服务商"
+  },
+  "providerGLM": {
+    "message": "智谱 GLM",
+    "description": "GLM 服务商"
+  },
+  "apiKeyLabel": {
+    "message": "API 密钥",
+    "description": "API 密钥输入标签"
+  },
+  "apiKeyPlaceholder": {
+    "message": "请输入您的 API 密钥",
+    "description": "API 密钥占位符"
+  },
+  "saveSettings": {
+    "message": "保存设置",
+    "description": "保存设置按钮"
+  },
+  "settingsSaved": {
+    "message": "设置保存成功",
+    "description": "设置保存成功消息"
+  },
+  "generating": {
+    "message": "正在生成内容...",
+    "description": "正在生成内容状态"
+  },
+  "fillComplete": {
+    "message": "表单填充成功！",
+    "description": "填充完成消息"
+  },
+  "fillFailed": {
+    "message": "填充失败，请检查您的设置",
+    "description": "填充失败消息"
+  },
+  "fileUploadTitle": {
+    "message": "文件上传",
+    "description": "文件上传区域标题"
+  },
+  "dragDropText": {
+    "message": "拖放文件到此处或点击浏览",
+    "description": "拖放提示文字"
+  },
+  "supportedFormats": {
+    "message": "支持 .xlsx 和 .docx 文件，大小不超过 10MB",
+    "description": "支持的文件格式"
+  },
+  "previewTitle": {
+    "message": "文件预览",
+    "description": "文件预览区域标题"
+  },
+  "preview": {
+    "message": "预览",
+    "description": "预览按钮"
+  },
+  "fillFromFile": {
+    "message": "从文件填充",
+    "description": "从文件填充按钮"
+  },
+  "settings": {
+    "message": "设置",
+    "description": "设置链接"
+  },
+  "language": {
+    "message": "语言",
+    "description": "语言设置"
+  },
+  "theme": {
+    "message": "主题",
+    "description": "主题设置"
+  },
+  "themeLight": {
+    "message": "浅色",
+    "description": "浅色主题"
+  },
+  "themeDark": {
+    "message": "深色",
+    "description": "深色主题"
+  },
+  "advancedSettings": {
+    "message": "高级设置",
+    "description": "高级设置区域"
+  },
+  "modelLabel": {
+    "message": "模型",
+    "description": "模型选择标签"
+  },
+  "temperatureLabel": {
+    "message": "温度",
+    "description": "温度设置标签"
+  },
+  "maxTokensLabel": {
+    "message": "最大 Token 数",
+    "description": "最大 Token 数设置标签"
+  }
+}

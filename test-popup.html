@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fillify 弹窗功能测试页面</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .test-form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+        .test-instructions {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        
+        .status.success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .status.error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .status.info {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Fillify 弹窗功能测试页面</h1>
+    
+    <div class="test-instructions">
+        <h3>📋 测试说明</h3>
+        <p>此页面用于测试 Fillify 浏览器扩展的非压缩版本弹窗功能。请确保：</p>
+        <ol>
+            <li>Fillify扩展已正确安装并启用</li>
+            <li>扩展已加载到当前页面（检查扩展图标是否显示）</li>
+            <li>点击扩展图标测试弹窗功能</li>
+        </ol>
+    </div>
+    
+    <div id="status-container"></div>
+    
+    <form class="test-form" id="user-registration">
+        <h2>用户注册表单</h2>
+        <div class="form-group">
+            <label for="username">用户名：</label>
+            <input type="text" id="username" name="username" placeholder="请输入用户名" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">邮箱地址：</label>
+            <input type="email" id="email" name="email" placeholder="example@email.com" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="phone">手机号码：</label>
+            <input type="tel" id="phone" name="phone" placeholder="13800138000" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">密码：</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="confirm-password">确认密码：</label>
+            <input type="password" id="confirm-password" name="confirm-password" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="city">城市：</label>
+            <select id="city" name="city" required>
+                <option value="">请选择城市</option>
+                <option value="beijing">北京</option>
+                <option value="shanghai">上海</option>
+                <option value="guangzhou">广州</option>
+                <option value="shenzhen">深圳</option>
+                <option value="hangzhou">杭州</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="address">详细地址：</label>
+            <textarea id="address" name="address" rows="3" placeholder="请输入详细地址"></textarea>
+        </div>
+        
+        <button type="submit">注册</button>
+    </form>
+    
+    <form class="test-form" id="contact-form">
+        <h2>联系表单</h2>
+        <div class="form-group">
+            <label for="contact-name">姓名：</label>
+            <input type="text" id="contact-name" name="contact-name" placeholder="您的姓名" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="contact-email">联系邮箱：</label>
+            <input type="email" id="contact-email" name="contact-email" placeholder="contact@example.com" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="subject">主题：</label>
+            <input type="text" id="subject" name="subject" placeholder="消息主题" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="message">消息内容：</label>
+            <textarea id="message" name="message" rows="5" placeholder="请输入您的消息内容" required></textarea>
+        </div>
+        
+        <button type="submit">发送消息</button>
+    </form>
+    
+    <div class="test-form">
+        <h2>独立字段测试</h2>
+        <p>以下字段不在任何表单中，测试独立字段检测功能：</p>
+        
+        <div class="form-group">
+            <label for="standalone-search">搜索框：</label>
+            <input type="search" id="standalone-search" placeholder="搜索内容...">
+        </div>
+        
+        <div class="form-group">
+            <label for="standalone-url">网址：</label>
+            <input type="url" id="standalone-url" placeholder="https://example.com">
+        </div>
+        
+        <div class="form-group">
+            <label for="standalone-number">数量：</label>
+            <input type="number" id="standalone-number" min="1" max="100" value="10">
+        </div>
+    </div>
+    
+    <div class="test-form">
+        <h2>🔧 调试信息</h2>
+        <div id="debug-info" class="status info">
+            等待扩展加载...
+        </div>
+        
+        <button onclick="checkExtensionStatus()">检查扩展状态</button>
+        <button onclick="simulateFormDetection()">模拟表单检测</button>
+        <button onclick="clearStatus()">清除状态</button>
+    </div>
+    
+    <script>
+        // 状态显示函数
+        function showStatus(message, type = 'info') {
+            const container = document.getElementById('status-container');
+            const statusDiv = document.createElement('div');
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            container.appendChild(statusDiv);
+            
+            // 自动滚动到底部
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function clearStatus() {
+            document.getElementById('status-container').innerHTML = '';
+            showStatus('状态已清除', 'info');
+        }
+        
+        // 检查扩展状态（仅用于演示，实际使用不需要）
+        function checkExtensionStatus() {
+            showStatus('检查扩展状态...', 'info');
+            
+            if (typeof chrome !== 'undefined' && chrome.runtime) {
+                try {
+                    // 扩展ID需要在实际部署时替换为真实ID
+                    showStatus('扩展状态检查功能仅在扩展内部可用', 'info');
+                    showStatus('要验证扩展状态，请点击浏览器工具栏的扩展图标', 'info');
+                } catch (error) {
+                    showStatus(`扩展状态检查示例: ${error.message}`, 'info');
+                }
+            } else {
+                showStatus('扩展API不可用', 'info');
+            }
+        }
+        
+        // 模拟表单检测
+        function simulateFormDetection() {
+            showStatus('开始模拟表单检测...', 'info');
+            
+            // 模拟表单检测逻辑
+            const forms = document.querySelectorAll('form');
+            const standaloneFields = document.querySelectorAll('input:not(form input), textarea:not(form textarea), select:not(form select)');
+            
+            showStatus(`检测到 ${forms.length} 个表单和 ${standaloneFields.length} 个独立字段`, 'info');
+            
+            // 显示表单详情
+            forms.forEach((form, index) => {
+                const fields = form.querySelectorAll('input, textarea, select');
+                showStatus(`表单 ${index + 1}: ${fields.length} 个字段`, 'info');
+            });
+            
+            // 显示独立字段详情
+            standaloneFields.forEach((field, index) => {
+                showStatus(`独立字段 ${index + 1}: ${field.type || field.tagName.toLowerCase()} - ${field.id || field.name || '未命名'}`, 'info');
+            });
+            
+            showStatus('表单检测模拟完成', 'success');
+        }
+        
+        // 监听表单提交事件
+        document.getElementById('user-registration').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showStatus('用户注册表单提交被阻止（测试模式）', 'info');
+        });
+        
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showStatus('联系表单提交被阻止（测试模式）', 'info');
+        });
+        
+        // 页面加载完成后的初始化
+        window.addEventListener('load', () => {
+            showStatus('测试页面加载完成', 'success');
+            showStatus('请安装并启用 Fillify 扩展，然后点击扩展图标测试弹窗功能', 'info');
+            
+            // 检查内容脚本是否已加载
+            if (window.FillifyContentScript) {
+                showStatus('内容脚本已加载: FillifyContentScript 可用', 'success');
+            } else {
+                showStatus('内容脚本未加载: FillifyContentScript 不可用', 'warning');
+            }
+        });
+        
+        // 监听来自扩展的消息（仅在扩展环境中可用）
+        if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
+            try {
+                chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+                    showStatus(`收到来自扩展的消息: ${JSON.stringify(request)}`, 'info');
+                    
+                    if (request.action === 'ping') {
+                        sendResponse({ status: 'pong', timestamp: Date.now() });
+                    }
+                    
+                    return true; // 保持消息通道开放
+                });
+            } catch (error) {
+                console.log('Chrome runtime API 不可用（这是正常的在测试页面中）:', error);
+            }
+        }
+        
+        // 更新调试信息
+        function updateDebugInfo() {
+            const debugInfo = document.getElementById('debug-info');
+            const info = {
+                url: window.location.href,
+                timestamp: new Date().toISOString(),
+                userAgent: navigator.userAgent,
+                hasChromeRuntime: typeof chrome !== 'undefined' && !!chrome.runtime,
+                hasContentScript: !!window.FillifyContentScript
+            };
+            
+            debugInfo.innerHTML = `
+                <strong>页面URL:</strong> ${info.url}<br>
+                <strong>时间戳:</strong> ${info.timestamp}<br>
+                <strong>用户代理:</strong> ${info.userAgent.substring(0, 100)}...<br>
+                <strong>Chrome Runtime:</strong> ${info.hasChromeRuntime}<br>
+                <strong>内容脚本:</strong> ${info.hasContentScript}
+            `;
+        }
+        
+        // 定期更新调试信息
+        setInterval(updateDebugInfo, 5000);
+        updateDebugInfo(); // 立即更新一次
+    </script>
+</body>
+</html>

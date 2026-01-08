@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Content Injector Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .form-container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .test-results {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+        .test-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-content {
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        .test-result {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e8f4f8;
+            border: 1px solid #b3d9e5;
+            border-radius: 3px;
+        }
+        .test-success {
+            color: green;
+        }
+        .test-fail {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Content Injector Test</h1>
+    
+    <div class="form-container">
+        <h2>测试表单</h2>
+        <form id="testForm">
+            <div class="input-group">
+                <label for="name">姓名</label>
+                <input type="text" id="name" name="name" placeholder="请输入姓名">
+            </div>
+            <div class="input-group">
+                <label for="email">邮箱</label>
+                <input type="email" id="email" name="email" placeholder="请输入邮箱">
+            </div>
+            <div class="input-group">
+                <label for="phone">电话</label>
+                <input type="text" id="phone" name="phone" placeholder="请输入电话">
+            </div>
+            <div class="input-group">
+                <label for="message">留言</label>
+                <textarea id="message" name="message" rows="4" placeholder="请输入留言内容"></textarea>
+            </div>
+        </form>
+    </div>
+    
+    <div class="test-section">
+        <h3>测试1: 中文自然语言解析</h3>
+        <div class="test-content">我的名字叫王三 电话：13988888888 邮箱：wang@example.com</div>
+        <button onclick="testChineseParsing()">运行测试</button>
+        <div id="test1-result" class="test-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>测试2: 语义提取</h3>
+        <div class="test-content">我叫张三，今年28岁，邮箱是zhangsan@example.com，电话是13888888888</div>
+        <button onclick="testSemanticExtraction()">运行测试</button>
+        <div id="test2-result" class="test-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>测试3: 实际表单填充</h3>
+        <button onclick="testFormFill()">填充表单</button>
+        <button onclick="resetForm()">重置表单</button>
+        <div id="test3-result" class="test-result"></div>
+    </div>
+    
+    <div class="test-results">
+        <h2>整体测试结果</h2>
+        <div id="overall-result"></div>
+    </div>
+    
+    <!-- 引入content-injector.js -->
+    <script src="content/content-injector.js"></script>
+    <script>
+        // 等待页面加载完成
+        window.addEventListener('load', () => {
+            // 确保ContentInjector可用
+            if (typeof ContentInjector === 'undefined') {
+                console.error('ContentInjector class not found');
+                return;
+            }
+            
+            window.contentInjector = new ContentInjector();
+            console.log('ContentInjector initialized');
+        });
+        
+        // 测试1: 中文自然语言解析
+        function testChineseParsing() {
+            const content = '我的名字叫王三 电话：13988888888 邮箱：wang@example.com';
+            const fields = [
+                { name: 'name', label: '姓名', type: 'text' },
+                { name: 'email', label: '邮箱', type: 'email' },
+                { name: 'phone', label: '电话', type: 'tel' }
+            ];
+            
+            const result = window.contentInjector.parseAIContentToFields(fields, content);
+            const resultDiv = document.getElementById('test1-result');
+            
+            let html = '<h4>解析结果:</h4>';
+            html += '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+            
+            // 验证结果
+            if (result.name && result.phone && result.email) {
+                html += '<p class="test-success">✅ 解析成功！</p>';
+                html += '<p>姓名: ' + result.name + '</p>';
+                html += '<p>电话: ' + result.phone + '</p>';
+                html += '<p>邮箱: ' + result.email + '</p>';
+            } else {
+                html += '<p class="test-fail">❌ 解析失败！</p>';
+            }
+            
+            resultDiv.innerHTML = html;
+        }
+        
+        // 测试2: 语义提取
+        function testSemanticExtraction() {
+            const content = '我叫张三，今年28岁，邮箱是zhangsan@example.com，电话是13888888888';
+            
+            // 测试姓名提取
+            const nameResult = window.contentInjector.extractSemanticValue(
+                { type: 'text', label: '姓名', name: 'name' }, 
+                content
+            );
+            
+            // 测试电话提取
+            const phoneResult = window.contentInjector.extractSemanticValue(
+                { type: 'tel', label: '电话', name: 'phone' }, 
+                content
+            );
+            
+            // 测试邮箱提取
+            const emailResult = window.contentInjector.extractSemanticValue(
+                { type: 'email', label: '邮箱', name: 'email' }, 
+                content
+            );
+            
+            const resultDiv = document.getElementById('test2-result');
+            let html = '<h4>语义提取结果:</h4>';
+            html += '<p>姓名: ' + nameResult + '</p>';
+            html += '<p>电话: ' + phoneResult + '</p>';
+            html += '<p>邮箱: ' + emailResult + '</p>';
+            
+            // 验证结果
+            if (nameResult && phoneResult && emailResult) {
+                html += '<p class="test-success">✅ 语义提取成功！</p>';
+            } else {
+                html += '<p class="test-fail">❌ 语义提取失败！</p>';
+            }
+            
+            resultDiv.innerHTML = html;
+        }
+        
+        // 测试3: 实际表单填充
+        function testFormFill() {
+            const content = '我的名字叫王三 电话：13988888888 邮箱：wang@example.com 留言：这是一条测试留言';
+            
+            // 获取表单字段
+            const formInfo = {
+                id: 'testForm',
+                element: document.getElementById('testForm'),
+                fields: [
+                    { 
+                        name: 'name', 
+                        label: '姓名', 
+                        type: 'text', 
+                        element: document.getElementById('name') 
+                    },
+                    { 
+                        name: 'email', 
+                        label: '邮箱', 
+                        type: 'email', 
+                        element: document.getElementById('email') 
+                    },
+                    { 
+                        name: 'phone', 
+                        label: '电话', 
+                        type: 'tel', 
+                        element: document.getElementById('phone') 
+                    },
+                    { 
+                        name: 'message', 
+                        label: '留言', 
+                        type: 'textarea', 
+                        element: document.getElementById('message') 
+                    }
+                ]
+            };
+            
+            // 填充表单
+            window.contentInjector.fillForm(formInfo, content, false)
+                .then(result => {
+                    const resultDiv = document.getElementById('test3-result');
+                    let html = '<h4>表单填充结果:</h4>';
+                    html += '<p>成功填充: ' + result.filledCount + '/' + result.totalCount + ' 个字段</p>';
+                    
+                    // 验证字段值
+                    const name = document.getElementById('name').value;
+                    const phone = document.getElementById('phone').value;
+                    const email = document.getElementById('email').value;
+                    const message = document.getElementById('message').value;
+                    
+                    html += '<h4>字段值:</h4>';
+                    html += '<p>姓名: ' + name + '</p>';
+                    html += '<p>电话: ' + phone + '</p>';
+                    html += '<p>邮箱: ' + email + '</p>';
+                    html += '<p>留言: ' + message + '</p>';
+                    
+                    if (name && phone && email) {
+                        html += '<p class="test-success">✅ 表单填充成功！</p>';
+                    } else {
+                        html += '<p class="test-fail">❌ 表单填充失败！</p>';
+                    }
+                    
+                    resultDiv.innerHTML = html;
+                })
+                .catch(error => {
+                    document.getElementById('test3-result').innerHTML = '<p class="test-fail">❌ 填充过程出错: ' + error.message + '</p>';
+                });
+        }
+        
+        // 重置表单
+        function resetForm() {
+            document.getElementById('testForm').reset();
+            document.getElementById('test3-result').innerHTML = '';
+        }
+    </script>
+</body>
+</html>

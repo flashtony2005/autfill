@@ -1,0 +1,162 @@
+{
+  "extName": {
+    "message": "AI Form Autofill",
+    "description": "Extension name"
+  },
+  "extDesc": {
+    "message": "AI-powered browser extension for intelligent form detection and autofill",
+    "description": "Extension description"
+  },
+  "popupTitle": {
+    "message": "AI Form Autofill",
+    "description": "Popup title"
+  },
+  "selectFormType": {
+    "message": "Select Form Type",
+    "description": "Form type selection label"
+  },
+  "formTypeEmail": {
+    "message": "Email",
+    "description": "Email form type"
+  },
+  "formTypeBug": {
+    "message": "Bug Report",
+    "description": "Bug report form type"
+  },
+  "formTypeGeneral": {
+    "message": "General Form",
+    "description": "General form type"
+  },
+  "generateContent": {
+    "message": "Generate & Fill",
+    "description": "Generate content button"
+  },
+  "uploadFile": {
+    "message": "Upload File",
+    "description": "Upload file button"
+  },
+  "fileUploadLabel": {
+    "message": "Upload Excel or Word file to extract data and fill form",
+    "description": "File upload label"
+  },
+  "noFormsDetected": {
+    "message": "No forms detected on this page",
+    "description": "No forms detected message"
+  },
+  "formsDetected": {
+    "message": "forms detected",
+    "description": "Forms detected message"
+  },
+  "selectProvider": {
+    "message": "Select AI Provider",
+    "description": "AI provider selection"
+  },
+  "providerOpenAI": {
+    "message": "OpenAI",
+    "description": "OpenAI provider"
+  },
+  "providerClaude": {
+    "message": "Claude",
+    "description": "Claude provider"
+  },
+  "providerGemini": {
+    "message": "Gemini",
+    "description": "Gemini provider"
+  },
+  "providerDeepSeek": {
+    "message": "DeepSeek",
+    "description": "DeepSeek provider"
+  },
+  "providerGLM": {
+    "message": "GLM",
+    "description": "GLM provider"
+  },
+  "apiKeyLabel": {
+    "message": "API Key",
+    "description": "API key input label"
+  },
+  "apiKeyPlaceholder": {
+    "message": "Enter your API key",
+    "description": "API key placeholder"
+  },
+  "saveSettings": {
+    "message": "Save Settings",
+    "description": "Save settings button"
+  },
+  "settingsSaved": {
+    "message": "Settings saved successfully",
+    "description": "Settings saved message"
+  },
+  "generating": {
+    "message": "Generating content...",
+    "description": "Generating content status"
+  },
+  "fillComplete": {
+    "message": "Form filled successfully!",
+    "description": "Fill complete message"
+  },
+  "fillFailed": {
+    "message": "Fill failed. Please check your settings.",
+    "description": "Fill failed message"
+  },
+  "fileUploadTitle": {
+    "message": "Upload File",
+    "description": "File upload section title"
+  },
+  "dragDropText": {
+    "message": "Drag & drop file here or click to browse",
+    "description": "Drag and drop text"
+  },
+  "supportedFormats": {
+    "message": "Supports .xlsx and .docx files up to 10MB",
+    "description": "Supported file formats"
+  },
+  "previewTitle": {
+    "message": "File Preview",
+    "description": "File preview section title"
+  },
+  "preview": {
+    "message": "Preview",
+    "description": "Preview button"
+  },
+  "fillFromFile": {
+    "message": "Fill from File",
+    "description": "Fill from file button"
+  },
+  "settings": {
+    "message": "Settings",
+    "description": "Settings link"
+  },
+  "language": {
+    "message": "Language",
+    "description": "Language setting"
+  },
+  "theme": {
+    "message": "Theme",
+    "description": "Theme setting"
+  },
+  "themeLight": {
+    "message": "Light",
+    "description": "Light theme"
+  },
+  "themeDark": {
+    "message": "Dark",
+    "description": "Dark theme"
+  },
+  "advancedSettings": {
+    "message": "Advanced Settings",
+    "description": "Advanced settings section"
+  },
+  "modelLabel": {
+    "message": "Model",
+    "description": "Model selection label"
+  },
+  "temperatureLabel": {
+    "message": "Temperature",
+    "description": "Temperature setting label"
+  },
+  "maxTokensLabel": {
+    "message": "Max Tokens",
+    "description": "Max tokens setting label"
+  }
+}

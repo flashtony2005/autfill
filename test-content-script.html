@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Content Script Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .form-container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .test-results {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Content Script Test</h1>
+    <p>This page is used to test the content script functionality of the AI Form Filler extension.</p>
+    
+    <div class="form-container">
+        <h2>测试表单</h2>
+        <form id="testForm">
+            <div class="input-group">
+                <label for="name">姓名</label>
+                <input type="text" id="name" name="name" placeholder="请输入姓名">
+            </div>
+            <div class="input-group">
+                <label for="email">邮箱</label>
+                <input type="email" id="email" name="email" placeholder="请输入邮箱">
+            </div>
+            <div class="input-group">
+                <label for="phone">电话</label>
+                <input type="text" id="phone" name="phone" placeholder="请输入电话">
+            </div>
+            <div class="input-group">
+                <label for="message">留言</label>
+                <textarea id="message" name="message" rows="4" placeholder="请输入留言内容"></textarea>
+            </div>
+            <button type="submit">提交</button>
+        </form>
+    </div>
+    
+    <div class="test-results">
+        <h2>测试结果</h2>
+        <div id="results"></div>
+    </div>
+    
+    <script>
+        // 模拟content script的功能测试
+        function testContentScript() {
+            const results = document.getElementById('results');
+            
+            results.innerHTML = '<h3>测试开始...</h3>';
+            
+            // 测试1: 检查FormDetector是否可用
+            if (typeof window.FormDetector !== 'undefined') {
+                results.innerHTML += '<p style="color: green;">✅ FormDetector类可用</p>';
+            } else {
+                results.innerHTML += '<p style="color: red;">❌ FormDetector类不可用</p>';
+            }
+            
+            // 测试2: 检查ContentInjector是否可用
+            if (typeof window.ContentInjector !== 'undefined') {
+                results.innerHTML += '<p style="color: green;">✅ ContentInjector类可用</p>';
+            } else {
+                results.innerHTML += '<p style="color: red;">❌ ContentInjector类不可用</p>';
+            }
+            
+            // 测试3: 检查formDetector实例是否可用
+            if (typeof window.formDetector !== 'undefined') {
+                results.innerHTML += '<p style="color: green;">✅ formDetector实例可用</p>';
+            } else {
+                results.innerHTML += '<p style="color: red;">❌ formDetector实例不可用</p>';
+            }
+            
+            // 测试4: 检查contentInjector实例是否可用
+            if (typeof window.contentInjector !== 'undefined') {
+                results.innerHTML += '<p style="color: green;">✅ contentInjector实例可用</p>';
+            } else {
+                results.innerHTML += '<p style="color: red;">❌ contentInjector实例不可用</p>';
+            }
+            
+            // 测试5: 测试表单检测功能
+            if (window.formDetector && typeof window.formDetector.detectForms === 'function') {
+                try {
+                    const forms = window.formDetector.detectForms();
+                    results.innerHTML += `<p style="color: green;">✅ 表单检测成功，检测到 ${forms.length} 个表单</p>`;
+                    
+                    if (forms.length > 0) {
+                        const firstForm = forms[0];
+                        results.innerHTML += `<p>第一个表单ID: ${firstForm.id}</p>`;
+                        results.innerHTML += `<p>字段数量: ${firstForm.fields.length}</p>`;
+                        results.innerHTML += `<p>表单类型: ${firstForm.type}</p>`;
+                    }
+                } catch (error) {
+                    results.innerHTML += `<p style="color: red;">❌ 表单检测失败: ${error.message}</p>`;
+                }
+            } else {
+                results.innerHTML += '<p style="color: red;">❌ 表单检测功能不可用</p>';
+            }
+            
+            results.innerHTML += '<h3>测试完成</h3>';
+        }
+        
+        // 页面加载完成后执行测试
+        window.addEventListener('load', () => {
+            // 延迟执行，确保content script已经加载
+            setTimeout(testContentScript, 1000);
+        });
+    </script>
+</body>
+</html>
